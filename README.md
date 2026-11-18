@@ -6,8 +6,9 @@ Een image processing-project dat DnD-dobbelstenen (d4 t/m d20) herkent en aflees
 
 ## Groepsleden
 
-- [Junhao Johnny](https://github.com/junhao-johnny-lin)
+- [Junhao Johnny Lin](https://github.com/junhao-johnny-lin)
 - [Nick Driessen](https://github.com/NickDriessen)
+- [Fe Gorissen](https://github.com/fegorissen)
 
 ## Doel
 
