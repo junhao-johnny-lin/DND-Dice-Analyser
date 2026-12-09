@@ -7,6 +7,7 @@ Leest de witte cijfers op de dobbelstenen van de berg-set met een camera van bov
 - `berg_lezer.py` – het programma: live camera of een foto inlezen.
 - `cijfer_lezer.py` – zoekt de witte cijfers en vergelijkt ze in alle draaihoeken met de voorbeelden.
 - `dnd_dice_alles.py` – hulpfuncties (normaliseren, draaien, DnD-totaal).
+- `testcodes/test_alles.py` – meet hoeveel foto's in `berg/worpen` juist gelezen worden.
 - `berg/cijfers/` – eigen voorbeelden van elk cijfer (64×64), per steentype.
 
 ## Gebruik
@@ -22,8 +23,11 @@ Toetsen (live): `c` camera, `d` steentype, `f` foto bewaren in `berg/worpen`,
 | Steen | Juist |
 |---|---|
 | d6 | 35/35 |
-| d8 | 29/30 |
+| d8 | 30/30 |
 | d10 | 37/37 |
 | d% (onafhankelijke reeks) | 29/31 |
 
 Nog niet getest: d4, d12, d20.
+
+Voorbewerking: minimum van R, G en B, Gaussiaanse filter (3×3) en unsharp masking (k = 1, σ = 2).
+Meten op alle foto's: `python testcodes/test_alles.py` (of met `geen`, `median`, `gamma`, `grijs`, `equalize`).

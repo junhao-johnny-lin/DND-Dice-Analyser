@@ -43,9 +43,28 @@ def _parts(w, T):
     return out
 
 
+UNSHARP = (1.0, 2.0)                            # unsharp masking: sterkte k, sigma van de vervaging
+PRE = {'unsharp'}     # extra voorbewerking om te testen: 'grijs', 'median', 'gamma', 'unsharp', 'equalize'
+
+
+def preprocess(frame):
+    """Kleurbeeld -> grijsbeeld waarin de witte cijfers het helderst zijn."""
+    g = cv.cvtColor(frame, cv.COLOR_BGR2GRAY) if 'grijs' in PRE else frame.min(axis=2)
+    if 'equalize' in PRE:                                 # histogramequalisatie (3.5)
+        g = cv.equalizeHist(g)
+    if 'gamma' in PRE:                                    # gammacorrectie via een LUT (2.5, 4.3)
+        g = cv.LUT(g, (255 * (np.arange(256) / 255) ** 2.0).astype(np.uint8))
+    w = cv.GaussianBlur(g, (3, 3), 0)                     # Gaussiaanse smoothing (4.5)
+    if 'median' in PRE:                                   # mediaanfilter tegen glansvlekjes (4.5)
+        w = cv.medianBlur(w, 3)
+    if 'unsharp' in PRE:                                  # unsharp masking (4.6)
+        w = cv.addWeighted(w, 1 + UNSHARP[0], cv.GaussianBlur(w, (0, 0), UNSHARP[1]), -UNSHARP[0], 0)
+    return w
+
+
 def candidates(frame):
     """Mogelijke getallen: (middelpunt, grootte, masker, hoek linksboven)."""
-    w = cv.GaussianBlur(frame.min(axis=2), (3, 3), 0)     # min: geel en ivoor tellen minder dan wit
+    w = preprocess(frame)
     H = w.shape[0]
     lit = w[w > 40]
     if lit.size < 100:
